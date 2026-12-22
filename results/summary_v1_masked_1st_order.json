@@ -1,0 +1,75 @@
+{
+  "preset": "masked_1st_order",
+  "config": {
+    "trace_len": 200,
+    "poi_0": 55,
+    "poi_1": 145,
+    "pulse_width": 3.0,
+    "pulse_amp": 1.0,
+    "noise_std": 0.55,
+    "masked": true,
+    "max_jitter": 0,
+    "attack_gain": 1.0,
+    "attack_offset": 0.0,
+    "attack_noise_mult": 1.0,
+    "n_prof": 45000,
+    "n_val": 8000,
+    "n_tvla": 20000,
+    "n_attack_trials": 50,
+    "n_attack_traces": 600,
+    "epochs": 40,
+    "batch_size": 512,
+    "lr": 0.0015,
+    "preset": "masked_1st_order"
+  },
+  "models": {
+    "MLP_SCA": {
+      "val_loss": 1.8992576751708985,
+      "val_acc": 0.23375,
+      "pi_bits": 0.021863424363393502,
+      "time_s": 24.174155473709106,
+      "ge_final": 1.84,
+      "sr_final": 0.2,
+      "ntge": null,
+      "per_key_sr": {
+        "-2": 0.0,
+        "-1": 0.0,
+        "0": 1.0,
+        "1": 0.0,
+        "2": 0.0
+      }
+    },
+    "CNN1D_SCA": {
+      "val_loss": 1.8911881256103515,
+      "val_acc": 0.23525,
+      "pi_bits": 0.03350533110167486,
+      "time_s": 176.36655640602112,
+      "ge_final": 1.0,
+      "sr_final": 1.0,
+      "ntge": 191,
+      "per_key_sr": {
+        "-2": 1.0,
+        "-1": 1.0,
+        "0": 1.0,
+        "1": 1.0,
+        "2": 1.0
+      }
+    },
+    "DilatedGatedSCA": {
+      "val_loss": 1.8942161407470703,
+      "val_acc": 0.233875,
+      "pi_bits": 0.02913680082823733,
+      "time_s": 42.64847254753113,
+      "ge_final": 1.84,
+      "sr_final": 0.2,
+      "ntge": null,
+      "per_key_sr": {
+        "-2": 0.0,
+        "-1": 0.0,
+        "0": 1.0,
+        "1": 0.0,
+        "2": 0.0
+      }
+    }
+  }
+}

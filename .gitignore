@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+
+# Jupyter / Colab
+.ipynb_checkpoints/
+
+# Model checkpoints & temporary outputs
+*.pt
+*.pth
+results_mlkem_dlsca*/
+
+# Helper generator scripts (opcional manter fora se quiser)
+.DS_Store
+Thumbs.db

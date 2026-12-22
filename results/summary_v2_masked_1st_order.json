@@ -1,0 +1,204 @@
+{
+  "preset": "masked_1st_order",
+  "config": {
+    "trace_len": 200,
+    "poi_0": 55,
+    "poi_1": 145,
+    "pulse_width": 3.0,
+    "pulse_amp": 1.0,
+    "noise_std": 0.55,
+    "masked": true,
+    "max_jitter": 0,
+    "attack_gain": 1.0,
+    "attack_offset": 0.0,
+    "attack_noise_mult": 1.0,
+    "n_prof": 45000,
+    "n_val": 8000,
+    "n_tvla": 20000,
+    "n_attack_trials": 50,
+    "n_attack_traces": 600,
+    "epochs": 40,
+    "batch_size": 512,
+    "lr": 0.0015,
+    "preset": "masked_1st_order",
+    "per_trace_norm": false
+  },
+  "tvla_1st_max": 2.3425703048706055,
+  "tvla_2nd_max": 6.840851306915283,
+  "models": {
+    "MLP_SCA": {
+      "pi_bits": NaN,
+      "val_loss": 1.8992576751708985,
+      "ece": 0.016495320398360488,
+      "temp": 0.9885530946569389,
+      "hw0_bias_ratio": 8.172206139657646,
+      "hw0_bias_ratio_temp": 7.815830681938678,
+      "methods": {
+        "data_prior": {
+          "ge_final": 1.84,
+          "sr_final": 0.2,
+          "ntge": null,
+          "per_key_sr": {
+            "-2": 0.0,
+            "-1": 0.0,
+            "0": 1.0,
+            "1": 0.0,
+            "2": 0.0
+          }
+        },
+        "model_marginal_prior": {
+          "ge_final": 1.82,
+          "sr_final": 0.78,
+          "ntge": null,
+          "per_key_sr": {
+            "-2": 1.0,
+            "-1": 0.9,
+            "0": 0.0,
+            "1": 1.0,
+            "2": 1.0
+          }
+        },
+        "temp_scaled_marginal": {
+          "ge_final": 1.82,
+          "sr_final": 0.78,
+          "ntge": null,
+          "per_key_sr": {
+            "-2": 1.0,
+            "-1": 0.9,
+            "0": 0.0,
+            "1": 1.0,
+            "2": 1.0
+          }
+        },
+        "exclude_hw0": {
+          "ge_final": 1.18,
+          "sr_final": 0.82,
+          "ntge": null,
+          "per_key_sr": {
+            "-2": 1.0,
+            "-1": 0.7,
+            "0": 1.0,
+            "1": 0.6,
+            "2": 0.8
+          }
+        }
+      }
+    },
+    "CNN1D_SCA": {
+      "pi_bits": NaN,
+      "val_loss": 1.891208724975586,
+      "ece": 0.024079080365598214,
+      "temp": 1.096478196143185,
+      "hw0_bias_ratio": 1.1898632242227904,
+      "hw0_bias_ratio_temp": 1.9751624768250622,
+      "methods": {
+        "data_prior": {
+          "ge_final": 1.0,
+          "sr_final": 1.0,
+          "ntge": 186,
+          "per_key_sr": {
+            "-2": 1.0,
+            "-1": 1.0,
+            "0": 1.0,
+            "1": 1.0,
+            "2": 1.0
+          }
+        },
+        "model_marginal_prior": {
+          "ge_final": 1.02,
+          "sr_final": 0.98,
+          "ntge": 210,
+          "per_key_sr": {
+            "-2": 1.0,
+            "-1": 0.9,
+            "0": 1.0,
+            "1": 1.0,
+            "2": 1.0
+          }
+        },
+        "temp_scaled_marginal": {
+          "ge_final": 1.02,
+          "sr_final": 0.98,
+          "ntge": 208,
+          "per_key_sr": {
+            "-2": 1.0,
+            "-1": 0.9,
+            "0": 1.0,
+            "1": 1.0,
+            "2": 1.0
+          }
+        },
+        "exclude_hw0": {
+          "ge_final": 1.04,
+          "sr_final": 0.96,
+          "ntge": 263,
+          "per_key_sr": {
+            "-2": 1.0,
+            "-1": 0.9,
+            "0": 1.0,
+            "1": 1.0,
+            "2": 0.9
+          }
+        }
+      }
+    },
+    "DilatedGatedSCA": {
+      "pi_bits": NaN,
+      "val_loss": 1.8941662292480468,
+      "ece": 0.012363345911726345,
+      "temp": 0.9549925860214359,
+      "hw0_bias_ratio": 5.142717113252729,
+      "hw0_bias_ratio_temp": 4.245160723105073,
+      "methods": {
+        "data_prior": {
+          "ge_final": 1.84,
+          "sr_final": 0.2,
+          "ntge": null,
+          "per_key_sr": {
+            "-2": 0.0,
+            "-1": 0.0,
+            "0": 1.0,
+            "1": 0.0,
+            "2": 0.0
+          }
+        },
+        "model_marginal_prior": {
+          "ge_final": 1.82,
+          "sr_final": 0.76,
+          "ntge": null,
+          "per_key_sr": {
+            "-2": 1.0,
+            "-1": 0.9,
+            "0": 0.0,
+            "1": 0.9,
+            "2": 1.0
+          }
+        },
+        "temp_scaled_marginal": {
+          "ge_final": 1.84,
+          "sr_final": 0.76,
+          "ntge": null,
+          "per_key_sr": {
+            "-2": 1.0,
+            "-1": 0.9,
+            "0": 0.0,
+            "1": 0.9,
+            "2": 1.0
+          }
+        },
+        "exclude_hw0": {
+          "ge_final": 1.06,
+          "sr_final": 0.94,
+          "ntge": null,
+          "per_key_sr": {
+            "-2": 1.0,
+            "-1": 0.9,
+            "0": 1.0,
+            "1": 0.9,
+            "2": 0.9
+          }
+        }
+      }
+    }
+  }
+}
