@@ -23,21 +23,30 @@ Todos os experimentos foram projetados para rodar no **Google Colab gratuito (GP
 | v3 · `masked_plus_jitter` | `MLP_SCA` | **29,0 s** | **+0,0403** | 1,25× | 100% (`NTGE=212`) | 100% (`NTGE=207`) | 100% (`NTGE=207`) |
 | v3 · `masked_plus_jitter` | `CNN1D_SCA` | 210,3 s | +0,0283 | **2,26×** | **20%** (`GE=1,80`) | **100%** (`NTGE=321`) | **100%** (`NTGE=406`) |
 | v3 · `masked_plus_jitter` | `DilatedAttnSCA` | **65,0 s** | +0,0355 | **1,12×** | 100% (`NTGE=210`) | **100% (`NTGE=198`)** | 100% (`NTGE=276`) |
+| v4A · 3 seeds (`42,123,2026`) | `MLP_SCA` | ~20 s/seed | **+0,0499 ± 0,0127** | **0,94 ± 0,23×** | 93,3 ± 9,4% | **100,0 ± 0,0%** | **100,0 ± 0,0%** |
+| v4A · 3 seeds (`42,123,2026`) | `CNN1D_SCA` | ~30 s/seed | +0,0386 ± 0,0141 | 2,03 ± 0,36× | 20,0 ± 0,0% | 97,3 ± 3,8% | **100,0 ± 0,0%** |
+| v4A · 3 seeds (`42,123,2026`) | `DilatedAttnSCA` | ~38 s/seed | +0,0423 ± 0,0139 | 2,41 ± 0,99× | 33,3 ± 18,9% | 94,0 ± 2,8% | **99,3 ± 0,9%** |
+| v4B · `cross_device` (`per_trace`) | `MLP / CNN1D / Attn` | ~9–16 s | +1,35 a +1,41 | 1,22× / 4,12× / 4,44× | 100% / 20% / 20% | **100% (`NTGE=11–12`)** | **100% (`NTGE=11–16`)** |
 
-## Achados-chave
+## Achados-chave (18/18 execuções verificadas, v2–v4)
 
-1. **Correlação 6/6 com o viés em `HW = 0`:** modelos com `hw0_bias_ratio ≤ 1,25×` atingiram **100% SR** no `data_prior`; modelos com `≥ 2,26×` colapsaram para **20% SR** (apenas `s = 0` recuperada).
-2. **Efeito independente da arquitetura:** os papéis se inverteram entre v2 (`CNN1D_SCA` 100%, `MLP_SCA` 20%) e v3 (`CNN1D_SCA` 20%, `MLP_SCA`/`DilatedAttnSCA` 100%).
-3. **Métricas globais enganam:** na v2, `DilatedGatedSCA` obteve o melhor `ECE` global (`0,0124`) mas colapsou; `CNN1D_SCA` teve o pior (`0,0241`) e venceu com 100%.
-4. **Espaço de classes exato em $q = 3329$:** `HW = 12` é impossível em `[0, 3328]` ($4095 > 3328$; máximo real é `HW = 11` em `3071`), corrigido na v3 para 12 classes (`0..11`).
-5. **`DilatedAttnSCA`:** melhor ataque calibrado na v3 (`NTGE = 198`) em **65 s** (3,2× mais rápido que `CNN1D_SCA`).
+1. **Transição de fase monotônica em `hw0_bias_ratio` (18/18 sem exceção):**
+   - `0,65×` → **80% SR** (falha espelhada: `s = 0` cai a 0%, demais 100%).
+   - `0,95× – 1,25×` (6/6) → **100% SR** em todas as 5 chaves no `data_prior`.
+   - `1,40×` → **60% SR** (fronteira exata: `s = 0` = 100%, demais = 50%).
+   - `1,64× – 8,17×` (10/10) → **20% SR** (`s = 0` sequestra o 1º lugar).
+2. **Estabilidade multi-semente (v4 Exp A, 3 sementes):** `exclude_hw0` atingiu **100,0 ± 0,0%** (`MLP_SCA` e `CNN1D_SCA`) e **99,3 ± 0,9%** (`DilatedAttnSCA`), contra `20,0 ± 0,0%` no `data_prior` para `CNN1D_SCA`.
+3. **Efeito combinado no *Cross-Device* (v4 Exp B):** em `CNN1D_SCA` e `DilatedAttnSCA`, apenas `per_trace_norm` (20%) ou apenas calibração (20–23%) falharam — **a combinação dos dois atingiu 100% em 11 traços**.
+4. **Métricas globais enganam:** na v2, `DilatedGatedSCA` obteve o melhor `ECE` global (`0,0124`) mas colapsou; `CNN1D_SCA` teve o pior (`0,0241`) e venceu com 100%.
+5. **Espaço de classes exato em $q = 3329$:** `HW = 12` é impossível em `[0, 3328]` ($4095 > 3328$; máximo real é `HW = 11` em `3071`), corrigido desde a v3 para 12 classes (`0..11`).
 
 ## Estrutura do repositório
 
 - [`mlkem_dl_sca_colab.ipynb`](mlkem_dl_sca_colab.ipynb) — Baseline v1 (TVLA 1ª/2ª ordem, correção de Bayes, GE/SR/NTGE).
-- [`mlkem_dl_sca_v2_calibration.ipynb`](mlkem_dl_sca_v2_calibration.ipynb) — v2 (diagnóstico de calibração, ECE e comparação dos 4 métodos sem retreino).
+- [`mlkem_dl_sca_v2_calibration.ipynb`](mlkem_dl_sca_v2_calibration.ipynb) — v2 (diagnóstico de calibração, ECE e 4 métodos sem retreino).
 - [`mlkem_dl_sca_v3.ipynb`](mlkem_dl_sca_v3.ipynb) — v3 (12 classes exatas `0..11`, `masked_plus_jitter`, `DilatedAttnSCA`, *random shift augmentation* e `Tail_NLL`).
-- [`relatorio_tecnico_mlkem_dlsca.md`](relatorio_tecnico_mlkem_dlsca.md) — Relatório técnico consolidado.
+- [`mlkem_dl_sca_v4_multiseed_crossdevice.ipynb`](mlkem_dl_sca_v4_multiseed_crossdevice.ipynb) — v4 (multi-semente com AMP fp16 + ablação *cross-device* `global_prof_norm` vs. `per_trace_norm`).
+- [`relatorio_tecnico_mlkem_dlsca.md`](relatorio_tecnico_mlkem_dlsca.md) — Relatório técnico consolidado (v1 → v4).
 - [`results/`](results/) — JSONs exatos obtidos nas execuções no Colab (GPU T4).
 
 ## Como reproduzir (Google Colab gratuito)
@@ -49,8 +58,8 @@ Todos os experimentos foram projetados para rodar no **Google Colab gratuito (GP
 
 ## Limitações atuais e próximos passos
 
-- Traços atuais são **sintéticos** (modelo *Hamming Weight* + ruído gaussiano) com **1 semente fixa** (`SEED = 42`).
-- Próximos passos planejados: ablação `cross_device`, execução com múltiplas sementes (média ± desvio-padrão) e validação em **traços reais de hardware** (ex.: datasets públicos de ML-KEM/Kyber ou ASCAD).
+- Traços atuais (v1–v4) são **sintéticos** (modelo *Hamming Weight* + ruído gaussiano).
+- Próximo passo (v5): validar o *pipeline* e a métrica `hw0_bias_ratio` em **traços reais de hardware** de ML-KEM/Kyber (ex.: Zenodo **SOLO-Dataset** — `ML-KEM_Decaps_VariableKey_10000.h5`) ou **ASCAD**.
 
 ## Licença
 
