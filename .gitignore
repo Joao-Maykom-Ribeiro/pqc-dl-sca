@@ -16,3 +16,7 @@ results_mlkem_dlsca*/
 # Helper generator scripts (opcional manter fora se quiser)
 .DS_Store
 Thumbs.db
+
+# tracos_reais
+tracos_reais/intermediarios/
+__pycache__/

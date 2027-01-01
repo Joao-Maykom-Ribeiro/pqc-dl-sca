@@ -47,6 +47,7 @@ Todos os experimentos foram projetados para rodar no **Google Colab gratuito (GP
 - [`mlkem_dl_sca_v3.ipynb`](mlkem_dl_sca_v3.ipynb) — v3 (12 classes exatas `0..11`, `masked_plus_jitter`, `DilatedAttnSCA`, *random shift augmentation* e `Tail_NLL`).
 - [`mlkem_dl_sca_v4_multiseed_crossdevice.ipynb`](mlkem_dl_sca_v4_multiseed_crossdevice.ipynb) — v4 (multi-semente com AMP fp16 + ablação *cross-device* `global_prof_norm` vs. `per_trace_norm`).
 - [`relatorio_tecnico_mlkem_dlsca.md`](relatorio_tecnico_mlkem_dlsca.md) — Relatório técnico consolidado (v1 → v4).
+- [`tracos_reais/`](tracos_reais/) — o ataque e o viés de `HW = 0` em traços reais de ML-KEM-512 (Cortex-M4, Zenodo 25553043).
 - [`results/`](results/) — JSONs exatos obtidos nas execuções no Colab (GPU T4).
 
 ## Como reproduzir (Google Colab gratuito)
@@ -59,7 +60,7 @@ Todos os experimentos foram projetados para rodar no **Google Colab gratuito (GP
 ## Limitações atuais e próximos passos
 
 - Traços atuais (v1–v4) são **sintéticos** (modelo *Hamming Weight* + ruído gaussiano).
-- Próximo passo (v5): validar o *pipeline* e a métrica `hw0_bias_ratio` em **traços reais de hardware** de ML-KEM/Kyber (ex.: Zenodo **SOLO-Dataset** — `ML-KEM_Decaps_VariableKey_10000.h5`) ou **ASCAD**.
+- A pasta [`tracos_reais/`](tracos_reais/) começa a validação em **traços reais de hardware**: o modo de falha se repete, mas só com muito ruído. Falta testar outra implementação e outra chave, por exemplo com o **SOLO-Dataset** (`ML-KEM_Decaps_VariableKey_10000.h5`).
 
 ## Licença
 
